@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CyberShield Protection System</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    padding:30px;
+    background:#050816;
+
+    background-image:
+    linear-gradient(rgba(0,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,255,0.05) 1px, transparent 1px);
+
+    background-size:40px 40px;
+}
+
+.container{
+    width:520px;
+    background:rgba(10,15,30,0.95);
+    padding:40px;
+    border-radius:20px;
+    border:1px solid rgba(0,255,255,0.3);
+
+    box-shadow:
+    0 0 20px rgba(0,255,255,0.3),
+    0 0 40px rgba(0,255,255,0.15);
+
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.logo{
+    font-size:75px;
+    margin-bottom:10px;
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.1);}
+    100%{transform:scale(1);}
+}
+
+h1{
+    color:#00ffff;
+    margin-bottom:10px;
+
+    text-shadow:
+    0 0 10px #00ffff,
+    0 0 20px #00ffff;
+}
+
+.subtitle{
+    color:#a8ffff;
+    margin-bottom:20px;
+}
+
+.status{
+    background:#001b1b;
+    color:#00ff99;
+    padding:12px;
+    border-radius:8px;
+    border:1px solid #00ff99;
+    margin-bottom:30px;
+    font-weight:bold;
+    box-shadow:0 0 15px rgba(0,255,153,0.3);
+}
+
+h2{
+    color:#00ff99;
+    margin-bottom:15px;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    margin-bottom:15px;
+    border:1px solid #00ffff;
+    border-radius:10px;
+    outline:none;
+    background:#0b132b;
+    color:white;
+    font-size:15px;
+    transition:0.3s;
+}
+
+input::placeholder{
+    color:#9aa7c7;
+}
+
+input:focus{
+    border-color:#00ff99;
+
+    box-shadow:
+    0 0 10px #00ffff,
+    0 0 20px rgba(0,255,255,0.4);
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+
+    background:linear-gradient(
+        135deg,
+        #00ffff,
+        #00ff99
+    );
+
+    color:black;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+
+    box-shadow:
+    0 0 15px #00ffff,
+    0 0 30px #00ff99;
+}
+
+hr{
+    margin:30px 0;
+    border:none;
+    height:1px;
+    background:rgba(0,255,255,0.2);
+}
+
+.footer{
+    margin-top:25px;
+    color:#7affff;
+    font-size:14px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">🛡️</div>
+
+<h1>CyberShield Protection</h1>
+
+<p class="subtitle">
+    AI Powered Malicious Website Detection & Blocking Platform
+</p>
+
+<div class="status">
+    ● SYSTEM STATUS : ONLINE
+</div>
+
+<div class="dashboard">
+
+    <h2>📊 Live Dashboard</h2>
+
+    <div class="card">
+        Registered Users:
+        <span>{{ total_users|default(0) }}</span>
+    </div>
+
+    <div class="card">
+        Blocked Websites:
+        <span>{{ blocked_sites|default(0) }}</span>
+    </div>
+
+    <div class="card">
+        Safe URLs Checked:
+        <span>{{ safe_urls|default(0) }}</span>
+    </div>
+
+    <div class="card">
+        Malicious URLs Found:
+        <span>{{ malicious_urls|default(0) }}</span>
+    </div>
+
+</div>
+
+<!-- USER REGISTRATION -->
+
+<h2>User Registration</h2>
+
+<form action="/register" method="POST">
+
+    <input
+        type="email"
+        name="email"
+        placeholder="Enter Your Email Address"
+        required
+    >
+
+    <button type="submit">
+        Register Email
+    </button>
+
+</form>
+
+<hr>
+
+<!-- PASSWORD GENERATOR -->
+
+<h2>Secure Password Generator</h2>
+
+<form action="/generate-password" method="POST">
+
+    <input
+        type="email"
+        name="email"
+        placeholder="Enter Registered Email"
+        required
+    >
+
+    <button type="submit">
+        Generate Secure Password
+    </button>
+
+</form>
+
+<hr>
+
+<!-- BLOCK WEBSITE -->
+
+<h2>Website Blocking Engine</h2>
+
+<form action="/block-website" method="POST">
+
+    <input
+        type="text"
+        name="website"
+        placeholder="Enter Website (example.com)"
+        required
+    >
+
+    <input
+        type="password"
+        name="password"
+        placeholder="Enter Generated Password"
+        required
+    >
+
+    <button type="submit">
+        Block Website
+    </button>
+
+</form>
+
+<hr>
+
+<!-- UNBLOCK WEBSITE -->
+
+<h2>Threat Verification & Unblock</h2>
+
+<form action="/unblock-website" method="POST">
+
+    <input
+        type="text"
+        name="website"
+        placeholder="Enter Website Name"
+        required
+    >
+
+    <input
+        type="password"
+        name="password"
+        placeholder="Enter Generated Password"
+        required
+    >
+
+    <button type="submit">
+        Verify & Unblock Website
+    </button>
+
+</form>
+
+<hr>
+
+<!-- AI URL REPUTATION SCANNER -->
+
+<h2>AI URL Reputation Scanner</h2>
+
+<form action="/url-score" method="POST">
+
+    <input
+        type="text"
+        name="website"
+        placeholder="Enter URL (https://example.com)"
+        required
+    >
+
+    <button type="submit">
+        Analyze URL
+    </button>
+
+</form>
+
+<hr>
+
+<div class="footer">
+    🔐 AI Powered Cybersecurity Project | VirusTotal Integration
+</div>
+
+</div>
+
+<script>
+function showModal(icon, title, line1, line2, line3 = ""){
+    document.getElementById("modalIcon").innerHTML = icon;
+    document.getElementById("modalTitle").innerHTML = title;
+    document.getElementById("row1").innerHTML = line1;
+    document.getElementById("row2").innerHTML = line2;
+    document.getElementById("row3").innerHTML = line3;
+    document.getElementById("modalOverlay").style.display = "flex";
+}
+
+function closeModal(){
+    document.getElementById("modalOverlay").style.display = "none";
+}
+</script>
+
+{{ modal_script|safe }}
+
+<div id="modalOverlay" class="modal-overlay">
+    <div id="cyberModal" class="cyber-modal">
+
+        <div id="modalIcon" class="modal-icon">🛡️</div>
+
+        <h2 id="modalTitle">CyberShield</h2>
+
+        <div class="modal-content">
+
+            <p id="row1"></p>
+
+            <p id="row2"></p>
+
+            <p id="row3"></p>
+
+        </div>
+
+        <button type="button" onclick="closeModal()">
+            Close
+        </button>
+
+    </div>
+</div>
+
+</body>
+</html>
